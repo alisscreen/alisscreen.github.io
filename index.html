@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlisScreen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink-1:#ffd6e7; --pink-2:#ffb3d1; --pink-3:#ffc8dd; --pink-4:#fde2f3; --lilac:#f3c4fb;
+    --text:#7a2e55; --text-soft:#a85a83;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{
+    font-family:'Comfortaa',system-ui,sans-serif;
+    color:var(--text);
+    min-height:100vh;
+    background:linear-gradient(120deg,var(--pink-1),var(--lilac),var(--pink-2),var(--pink-4),var(--pink-3));
+    background-size:400% 400%;
+    animation:shimmer 14s ease-in-out infinite;
+    overflow-x:hidden;
+    display:flex;justify-content:center;
+  }
+  @keyframes shimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+  /* мягкие блики поверх фона */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;
+    background:
+      radial-gradient(circle at 20% 15%,rgba(255,255,255,.55),transparent 35%),
+      radial-gradient(circle at 85% 80%,rgba(255,255,255,.4),transparent 40%);
+    animation:glow 9s ease-in-out infinite alternate;
+  }
+  @keyframes glow{from{opacity:.6}to{opacity:1}}
+
+  /* лепестки сакуры */
+  .petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .petal{
+    position:absolute;top:-40px;
+    animation:fall linear infinite, sway ease-in-out infinite alternate;
+  }
+  .petal svg{display:block;width:100%;height:100%}
+  @keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
+  @keyframes sway{from{margin-left:-25px}to{margin-left:25px}}
+
+  .page{
+    position:relative;z-index:1;
+    width:100%;max-width:440px;
+    padding:0 18px 40px;
+  }
+
+  /* шапка */
+  .cover{
+    height:180px;margin:0 -18px;
+    background:linear-gradient(135deg,#ff9cc4,#ffc4de 50%,#f6b7f0);
+    background-size:cover;background-position:center 30%;
+    border-radius:0 0 28px 28px;
+    position:relative;overflow:hidden;
+  }
+  .cover::after{content:"🌸";position:absolute;right:18px;top:14px;font-size:28px;opacity:.8}
+  .cover.has-img::after{display:none}
+
+  .profile{text-align:center;margin-top:-56px;position:relative;z-index:2}
+  .avatar{
+    width:112px;height:112px;border-radius:50%;
+    margin:0 auto;
+    border:4px solid rgba(255,255,255,.9);
+    box-shadow:0 8px 24px rgba(214,90,150,.3);
+    background:linear-gradient(135deg,#ffb3d1,#f3c4fb);
+    background-size:cover;background-position:center;
+    display:flex;align-items:center;justify-content:center;
+    font-size:42px;color:#fff;font-weight:700;
+    animation:heartbeat 1.3s ease-in-out .3s 2;
+  }
+  .name{margin-top:14px;font-size:22px;font-weight:700;letter-spacing:.3px}
+  .bio{margin-top:6px;font-size:14px;color:var(--text-soft)}
+
+  .links{margin-top:28px;display:flex;flex-direction:column;gap:14px}
+  .btn{
+    display:flex;align-items:center;gap:14px;
+    padding:14px 18px;
+    background:rgba(255,255,255,.62);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.85);
+    border-radius:20px;
+    color:var(--text);text-decoration:none;
+    box-shadow:0 6px 18px rgba(214,90,150,.15);
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    opacity:0;transform:translateY(14px);
+    animation:appear .6s ease forwards;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn:nth-child(1){animation-delay:.2s}
+  .btn:nth-child(2){animation-delay:.32s}
+  .btn:nth-child(3){animation-delay:.44s}
+  .btn:nth-child(4){animation-delay:.56s}
+  @keyframes appear{to{opacity:1;transform:translateY(0)}}
+  .btn:hover{background:rgba(255,255,255,.8);box-shadow:0 10px 24px rgba(214,90,150,.25)}
+  .btn.done{opacity:1;transform:none;animation:none}
+  .btn.beat{opacity:1;animation:heartbeat .6s ease-in-out forwards}
+  @keyframes heartbeat{
+    0%{transform:scale(1)}
+    15%{transform:scale(1.08)}
+    30%{transform:scale(.97)}
+    45%{transform:scale(1.06)}
+    70%{transform:scale(1)}
+    100%{transform:scale(1)}
+  }
+
+  .icon{
+    width:42px;height:42px;flex-shrink:0;border-radius:13px;
+    display:flex;align-items:center;justify-content:center;color:#fff;
+  }
+  .icon svg{width:22px;height:22px;fill:currentColor}
+  .ig .icon{background:linear-gradient(45deg,#f9a03f,#e1306c 50%,#a23bd6)}
+  .yt .icon{background:#ff3d5a}
+  .tt .icon{background:#1a1a1a}
+  .tg .icon{background:#2aabee}
+  .label{flex:1;font-weight:600;font-size:16px}
+  .label small{display:block;font-weight:400;font-size:12.5px;color:var(--text-soft);margin-top:3px}
+  .arrow{opacity:.45;font-size:18px}
+
+  .collab-title{
+    margin:22px 0 2px;text-align:center;font-size:12px;
+    letter-spacing:2px;text-transform:uppercase;color:var(--text-soft);
+  }
+  .tg{background:rgba(255,255,255,.75)}
+
+  .heart{
+    position:fixed;pointer-events:none;z-index:5;font-size:20px;
+    animation:float-heart .9s ease-out forwards;
+  }
+  @keyframes float-heart{
+    0%{opacity:1;transform:translate(-50%,-50%) scale(.6)}
+    100%{opacity:0;transform:translate(-50%,-140%) scale(1.4)}
+  }
+
+  footer{margin-top:30px;text-align:center;font-size:12px;color:var(--text-soft);opacity:.8}
+
+  @media (prefers-reduced-motion:reduce){
+    body,.petal,.avatar{animation:none}
+    .btn{animation:none;opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="petals" id="petals"></div>
+
+<main class="page">
+  <!-- ШАПКА: замените фон на свою картинку -->
+  <div class="cover has-img" id="cover" style="background-image:url('cover.jpg')"></div>
+
+  <section class="profile">
+    <!-- ФОТО ПРОФИЛЯ -->
+    <div class="avatar" id="avatar" style="background-image:url('avatar.jpg')" role="img" aria-label="AlisScreen"></div>
+    <h1 class="name">AlisScreen</h1>
+    <p class="bio">Стильно и коротко о главном.<br>Про кинематограф – со вкусом и красиво.</p>
+  </section>
+
+  <nav class="links">
+    <a class="btn ig" href="https://www.instagram.com/alisscreen" target="_blank" rel="noopener">
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1C2.6 9.9 2.6 10.3 2.6 12s0 3.5.1 4.7c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.3-.4-.4-.8-.6-1.3-.8-.4-.2-1-.3-2.1-.4C15.5 4 15.1 4 12 4zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 8a3.1 3.1 0 1 0 0-6.2 3.1 3.1 0 0 0 0 6.2zm5.1-9.4a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3z"/></svg></span>
+      <span class="label">Инстаграм</span><span class="arrow">›</span>
+    </a>
+
+    <a class="btn tt" href="https://www.tiktok.com/@alisscreen" target="_blank" rel="noopener">
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .8.1V9a6.3 6.3 0 1 0 5.4 6.2V8.6a7.9 7.9 0 0 0 4.6 1.5V6.8A4.6 4.6 0 0 1 16.6 2z"/></svg></span>
+      <span class="label">ТикТок</span><span class="arrow">›</span>
+    </a>
+
+    <a class="btn yt" href="https://www.youtube.com/@alisscreen" target="_blank" rel="noopener">
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg></span>
+      <span class="label">Ютуб</span><span class="arrow">›</span>
+    </a>
+  </nav>
+
+  <p class="collab-title">— сотрудничество —</p>
+  <nav class="links" style="margin-top:10px">
+    <a class="btn tg" href="https://t.me/aliscreen" target="_blank" rel="noopener">
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.6 19.9c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.4 3c.9-.3 1.7.2 1.5 1.3z"/></svg></span>
+      <span class="label">Обращаться сюда</span><span class="arrow">›</span>
+    </a>
+  </nav>
+
+  <footer>made with 💗</footer>
+</main>
+
+<script>
+  /* Лепестки сакуры */
+  (function(){
+    const box = document.getElementById('petals');
+    const colors = ['#ffb7d0','#ffc9dc','#ffd9e6','#ffa8c8','#fff0f5'];
+    const n = window.innerWidth < 500 ? 16 : 26;
+    for(let i=0;i<n;i++){
+      const p = document.createElement('div');
+      p.className = 'petal';
+      const size = 10 + Math.random()*14;
+      const c = colors[Math.floor(Math.random()*colors.length)];
+      p.style.width = size+'px';
+      p.style.height = size+'px';
+      p.style.left = Math.random()*100+'vw';
+      p.style.opacity = (0.55 + Math.random()*0.4).toFixed(2);
+      const fall = 9 + Math.random()*10, sway = 2 + Math.random()*3;
+      p.style.animationDuration = fall+'s, '+sway+'s';
+      p.style.animationDelay = (-Math.random()*fall)+'s, 0s';
+      p.innerHTML = '<svg viewBox="0 0 20 20"><path fill="'+c+'" d="M10 1C6 4 3 8 5 13c1.3 3.2 3.7 5.4 5 6 1.3-.6 3.7-2.8 5-6 2-5-1-9-5-12zm0 0 1.2 3.2L10 6 8.8 4.2z"/></svg>';
+      box.appendChild(p);
+    }
+  })();
+
+  /* Сердцебиение при нажатии, затем переход */
+  // При возврате кнопкой «Назад» все плашки остаются на месте
+  window.addEventListener('pageshow', e=>{
+    if(!e.persisted) return;
+    document.querySelectorAll('.btn').forEach(b=>{ b.classList.remove('beat'); b.classList.add('done'); });
+  });
+
+  const inFrame = (()=>{ try { return window.self !== window.top; } catch(e){ return true; } })();
+  document.querySelectorAll('.btn').forEach(btn=>{
+    btn.addEventListener('click', e=>{
+      // сердечко из точки нажатия
+      const h = document.createElement('span');
+      h.className='heart'; h.textContent='💗';
+      h.style.left=(e.clientX||btn.getBoundingClientRect().left+40)+'px';
+      h.style.top=(e.clientY||btn.getBoundingClientRect().top+20)+'px';
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),900);
+
+      btn.classList.add('done');
+      btn.classList.remove('beat'); void btn.offsetWidth; btn.classList.add('beat');
+      setTimeout(()=>btn.classList.remove('beat'), 650);
+
+      // На своём хостинге: сначала анимация, потом переход.
+      // Внутри встроенного просмотра ссылка открывается сразу (иначе браузер её заблокирует).
+      if(!inFrame){
+        e.preventDefault();
+        const url = btn.href;
+        setTimeout(()=>{ window.location.href = url; }, 550);
+      }
+    });
+  });
+</script>
+</body>
+</html>
